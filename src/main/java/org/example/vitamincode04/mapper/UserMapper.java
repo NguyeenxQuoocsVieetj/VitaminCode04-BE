@@ -14,6 +14,5 @@ public interface UserMapper {
     int insertUser(UserEntity userProfile);
     int updateUser(UserEntity userProfile);
     int deleteUserById(@Param("userId") Integer id);
-
-    List<Map<String, Object>> selectJoinThreeTable();
+    UserEntity selectUserById(@Param("userId") int id);
 }

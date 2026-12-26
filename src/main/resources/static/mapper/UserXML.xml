@@ -39,17 +39,17 @@
         LIMIT 1;
     </select>
 
-    <select id="selectJoinThreeTable" resultType="map">
+    <select id="selectUserById" resultMap="userMapper">
         select
             up.id,
             up.username,
             up.email,
+            r.id as role_id,
             r.role_name,
-            lr.question,
-            lr.status
-        from list_request lr
-        join user_profile up on lr.user_profile_id = up.id
-        join role r on up.role_id = r.id
+            r.description
+        from user_profile up
+                 LEFT JOIN role r on up.role_id = r.id
+        WHERE up.id = #{userId}
     </select>
     <insert id="insertUser" parameterType="org.example.vitamincode04.entity.UserEntity" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO user_profile (username, email, role_id) VALUES

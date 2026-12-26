@@ -46,7 +46,7 @@
             lr.question,
             lr.status,
             up.id as userId,
-            up.username as userName,
+            up.username as user_name,
             up.email as userEmail,
             r.id as roleId,
             r.role_name,
@@ -70,10 +70,23 @@
                  JOIN role r on up.role_id = r.id
         WHERE lr.question LIKE CONCAT('%', #{question}, '%')
     </select>
+    <select id="selectRequestOfUserById" resultMap="requestUser">
+        SELECT
+            lr.id,
+            lr.username,
+            lr.question,
+            lr.status,
+            r.role_name,
+            r.description
+        FROM list_request lr
+                 JOIN user_profile up on lr.user_profile_id = up.id
+                 JOIN role r on up.role_id = r.id
+        WHERE lr.id = #{id}
+    </select>
 
     <insert id="insertRequestOfUser" parameterType="org.example.vitamincode04.entity.RequestOfUser" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO list_request (username, email, question, user_profile_id,  status)
-        VALUES (#{username}, #{email},  #{question}, (SELECT id FROM user_profile WHERE username = #{username}), #{status})
+        INSERT INTO list_request (username, email, question, user_profile_id)
+        VALUES (#{username}, #{email},  #{question}, (SELECT id FROM user_profile WHERE username = #{username}))
     </insert>
 
     <update id="updateRequestOfUser" parameterType="org.example.vitamincode04.entity.RequestOfUser">

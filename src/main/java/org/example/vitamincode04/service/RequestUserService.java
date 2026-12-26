@@ -8,7 +8,8 @@ public interface RequestUserService {
     List<RequestOfUser> getAllRequestOfUsers();
     List<RequestOfUser> getRequestUserFindByEmail(String email);
     List<RequestOfUser> getRequestOfUserFindByQuestion(String question);
+    RequestOfUser getRequestOfUserFinById(int id);
     RequestOfUser updateRequestOfUser(RequestOfUser requestEntity);
     RequestOfUser insertRequestOfUser(RequestOfUser requestEntity);
-    int deleteReqOfUserById(int id);
+    RequestOfUser deleteReqOfUserById(int id);
 }
