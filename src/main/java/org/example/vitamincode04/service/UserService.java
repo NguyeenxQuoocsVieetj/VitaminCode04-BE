@@ -10,7 +10,6 @@ public interface UserService {
     UserEntity getUserByUserName(String username);
     UserEntity createUser(UserEntity userProfile);
     UserEntity updateUser(UserEntity userProfile);
-    boolean deleteUserById(Integer id);
-
-    List<Map<String, Object>> getAllThreeTable();
+    UserEntity deleteUserById(Integer id);
+    UserEntity getUserById(int id);
 }

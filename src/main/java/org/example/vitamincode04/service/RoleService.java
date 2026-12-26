@@ -9,6 +9,6 @@ public interface RoleService {
     RoleEntity getRoleUserByName(String role_name);
     RoleEntity createNewRole(RoleEntity roleEntity);
     RoleEntity updateRole(RoleEntity roleEntity);
-    boolean deleteById(Integer id);
+    RoleEntity deleteById(Integer id);
     RoleEntity getRoleById(int id);
 }

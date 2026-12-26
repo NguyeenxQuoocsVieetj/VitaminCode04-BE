@@ -1,6 +1,7 @@
 package org.example.vitamincode04.api;
 
 import lombok.RequiredArgsConstructor;
+import org.example.vitamincode04.dto.ApiResponse;
 import org.example.vitamincode04.entity.RoleEntity;
 import org.example.vitamincode04.service.RoleService;
 import org.springframework.http.HttpStatus;
@@ -18,45 +19,37 @@ public class RoleApi {
     private final RoleService roleUserSer;
 
     @GetMapping("/roles")
-    public ResponseEntity<List<RoleEntity>> doGetAllRoleUser(){
-        return ResponseEntity.ok(roleUserSer.getAllRoleUser());
+    public ResponseEntity<ApiResponse<List<RoleEntity>>> doGetAllRoleUser(){
+        return ResponseEntity.ok(ApiResponse.success(roleUserSer.getAllRoleUser()));
     }
 
     @GetMapping("/roles/search")
-    public ResponseEntity<RoleEntity> doGetRoleUserByName(@RequestParam String roleName){
-        return ResponseEntity.ok(roleUserSer.getRoleUserByName(roleName));
+    public ResponseEntity<ApiResponse<RoleEntity>> doGetRoleUserByName(@RequestParam String roleName){
+        return ResponseEntity.ok(ApiResponse.success(roleUserSer.getRoleUserByName(roleName)));
     }
 
     @GetMapping("/roles/{id}")
-    public ResponseEntity<RoleEntity> doGetRoleById(@PathVariable("id") int id){
-        return ResponseEntity.ok(roleUserSer.getRoleById(id));
+    public ResponseEntity<ApiResponse<RoleEntity>> doGetRoleById(@PathVariable("id") int id){
+        return ResponseEntity.ok(ApiResponse.success(roleUserSer.getRoleById(id)));
     }
 
     @PostMapping("/roles")
-    public ResponseEntity<RoleEntity> doPostRoleEntity(@RequestBody RoleEntity roleEntity){
+    public ResponseEntity<ApiResponse<RoleEntity>> doPostRoleEntity(@RequestBody RoleEntity roleEntity){
         RoleEntity saveRole = roleUserSer.createNewRole(roleEntity);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saveRole);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(200, "Tạo mới role " + roleEntity.getRole_name() + " thành công",saveRole));
     }
 
     @PutMapping("/roles")
-    public ResponseEntity<RoleEntity> doPutRoleEntity(@RequestBody RoleEntity roleEntity){
-        return ResponseEntity.ok(roleUserSer.updateRole(roleEntity));
+    public ResponseEntity<ApiResponse<RoleEntity>> doPutRoleEntity(@RequestBody RoleEntity roleEntity){
+        return ResponseEntity.ok(ApiResponse.success(200, "Chỉnh sửa role " + roleEntity.getRole_name() + " thành công", roleUserSer.updateRole(roleEntity)));
     }
 
     @DeleteMapping("/roles/{id}")
-    public Map<Object, RoleEntity> doDeleteRoleEntity(@PathVariable Integer id){
-        HashMap result = new HashMap();
-        try{
-            result.put("message", "Xóa thành công yêu cầu của user id = " + id);
-            result.put("data", roleUserSer.deleteById(id));
-            result.put("status", 200);
-        }catch (Exception e){
-            result.put("message", "Xóa yêu cầu của user id = " + id + " thất bại.");
-            result.put("data", null);
-            result.put("status", 500);
-        }
-        return result;
-    }
+    public ResponseEntity<ApiResponse<RoleEntity>> doDeleteRoleEntity(@PathVariable Integer id){
 
+        return ResponseEntity.ok(
+                ApiResponse.success(200, "Xóa thành công role " + id, roleUserSer.deleteById(id))
+        );
+    }
 
 }
